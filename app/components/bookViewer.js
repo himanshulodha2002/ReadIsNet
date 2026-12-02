@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ReactReader } from "react-reader";
 import { ResizableBox } from "react-resizable";
 import "react-resizable/css/styles.css";
@@ -7,6 +7,16 @@ import ChatBox from "./chatBox";
 
 function BookViewer({ url, title }) {
   const [location, setLocation] = useState(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const updateViewport = () => {
+      setIsDesktop(window.innerWidth > 768);
+    };
+    updateViewport();
+    window.addEventListener("resize", updateViewport);
+    return () => window.removeEventListener("resize", updateViewport);
+  }, []);
 
   const handleLocationChange = (loc) => {
     setLocation(loc);
@@ -14,7 +24,7 @@ function BookViewer({ url, title }) {
 
   return (
     <div className="flex flex-col sm:flex-row h-screen w-full bg-[#1a1b26]">
-      {window.innerWidth > 768 && (
+      {isDesktop && (
         <ResizableBox
           className="bg-[#1a1b26] p-4"
           width={375}

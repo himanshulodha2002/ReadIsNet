@@ -22,7 +22,7 @@ function SummaryChatContent() {
         maxConstraints={[600, Infinity]}
         resizeHandles={["e"]}
       >
-        <ChatBox title={bookSummary.title} />
+        <ChatBox title={bookSummary?.title ?? ""} />
       </ResizableBox>
       <ResizableBox
         className="flex-1 bg-[#1a1b26] p-4"
